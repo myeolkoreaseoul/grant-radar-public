@@ -33,11 +33,11 @@ Grant Radar Public은 Grant Radar의 공개 가능한 소스와 문서를 분리
 
 ## 4 Work Tree
 
-| 작업 | 상태 |
-|---|---|
-| public README 재작성 | 완료 |
-| 사용 설명서/API 계약 재작성 | 완료 |
-| 깨진 handoff 문서 링크 제거 | 완료 |
+| 번호 | leaf ID | 상태 | 항목 | 완료 증거 · 전이 조건 |
+|---|---|---|---|---|
+| 1 | L1 | completed | public README 재작성 | — |
+| 2 | L2 | completed | 사용 설명서/API 계약 재작성 | — |
+| 3 | L3 | completed | 깨진 handoff 문서 링크 제거 | — |
 
 ## 5 Open / Unconfirmed
 
@@ -66,3 +66,4 @@ Grant Radar Public은 Grant Radar의 공개 가능한 소스와 문서를 분리
 
 - 2026-06-21 v1 - 프로젝트 지도를 생성했습니다.
 - 2026-06-22 v2 - public README, guide, API 계약, 문서 뷰어 링크를 공개 설명 기준으로 정리했습니다.
+- 2026-09-04 — Work Tree 5열 표준화
