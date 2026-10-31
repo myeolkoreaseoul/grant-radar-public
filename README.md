@@ -57,8 +57,8 @@ npm run mcp
 | `PORT` | 아니오 | HTTP 포트. 기본 `13280` |
 | `GRANT_CACHE` | 아니오 | 캐시 파일 경로. 기본 `.cache/grants.json` |
 | `KSTARTUP_PAGE` | 아니오 | K-Startup 페이지. 기본 `1` |
-| `KSTARTUP_PER_PAGE` | 아니오 | K-Startup page size. 기본 `30` |
-| `BIZINFO_SEARCH_CNT` | 아니오 | 기업마당 page size. 기본 `30` |
+| `KSTARTUP_PER_PAGE` | 아니오 | K-Startup page size. 기본 `100` |
+| `BIZINFO_SEARCH_CNT` | 아니오 | 기업마당 page size. 기본 `300` |
 
 ## REST 예시
 
@@ -73,6 +73,20 @@ curl -G "https://grant.sealcpa.com/api/grants" \
 응답에는 `가능` 또는 `확인필요` 공고만 들어 있습니다. 명확히 불가능한 공고는 제외됩니다.
 
 ## MCP 도구
+
+## 에이전트 스킬
+
+`skills/grant-radar/`는 Codex·Claude Code 같은 코딩 에이전트가 공개 REST로 공고를 찾고, 적합도와 준비물을 판단하고, 신청서 초안을 만들게 하는 스킬입니다. 토큰이나 API 키가 필요 없습니다.
+
+```bash
+git clone https://github.com/sergiobuilds/grant-radar-public
+cp -r grant-radar-public/skills/grant-radar ~/.codex/skills/      # Codex
+cp -r grant-radar-public/skills/grant-radar ~/.claude/skills/     # Claude Code
+```
+
+그 다음 에이전트에게 "서울 예비창업자인데 AI 관련 지원사업 찾아줘"처럼 요청하면 됩니다. 스크립트만 쓰려면 `python3 skills/grant-radar/scripts/search.py --help`를 보십시오.
+
+## MCP 도구 목록
 
 | 도구 | 하는 일 |
 |---|---|

@@ -10,11 +10,11 @@ const result = await refresh({
   kStartup: {
     serviceKey: requireEnv("DATA_GO_KR_SERVICE_KEY"),
     page: numberEnv("KSTARTUP_PAGE", 1),
-    perPage: numberEnv("KSTARTUP_PER_PAGE", 30),
+    perPage: numberEnv("KSTARTUP_PER_PAGE", 100),
   },
   bizinfo: {
     crtfcKey: requireEnv("BIZINFO_CRTFC_KEY"),
-    searchCnt: numberEnv("BIZINFO_SEARCH_CNT", 30),
+    searchCnt: numberEnv("BIZINFO_SEARCH_CNT", 300),
   },
 });
 
