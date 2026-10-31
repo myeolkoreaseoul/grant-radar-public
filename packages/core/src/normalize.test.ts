@@ -65,6 +65,10 @@ test("normalizes a Bizinfo announcement and builds file attachments", () => {
   assert.equal(grant.applyStart, "2026-06-05");
   assert.equal(grant.applyEnd, "2026-07-10");
   assert.deepEqual(grant.applicantTypes, ["중소기업", "소상공인"]);
+
+  const dashed = normalizeBizinfoGrant({ pblancId: "BI2027", reqstBeginEndDe: "2026-06-01 ~ 2026-06-28" });
+  assert.equal(dashed.applyStart, "2026-06-01");
+  assert.equal(dashed.applyEnd, "2026-06-28");
   assert.deepEqual(grant.businessAge, []);
   assert.deepEqual(grant.attachments, [
     {

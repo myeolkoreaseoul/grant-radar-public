@@ -25,7 +25,8 @@ export function normalizeYyyymmdd(value: unknown): string {
 
 export function parseBeginEndDate(value: unknown): { start: string; end: string } {
   const raw = toText(value);
-  const matches = raw.match(/\d{8}/g) ?? [];
+  // 기업마당은 "20260601 ~ 20260630"과 "2026-06-01 ~ 2026-06-30"을 모두 보낸다.
+  const matches = raw.match(/\d{4}[-.]?\d{2}[-.]?\d{2}/g) ?? [];
   return {
     start: normalizeYyyymmdd(matches[0] ?? ""),
     end: normalizeYyyymmdd(matches[1] ?? matches[0] ?? ""),
