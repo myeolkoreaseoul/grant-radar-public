@@ -78,10 +78,11 @@ curl -G "https://grant.sealcpa.com/api/grants" \
 
 `skills/grant-radar/`는 Codex·Claude Code 같은 코딩 에이전트가 공개 REST로 공고를 찾고, 적합도와 준비물을 판단하고, 신청서 초안을 만들게 하는 스킬입니다. 토큰이나 API 키가 필요 없습니다.
 
+스킬 폴더만 받습니다. 서버 코드는 필요 없습니다.
+
 ```bash
-git clone https://github.com/sergiobuilds/grant-radar-public
-cp -r grant-radar-public/skills/grant-radar ~/.codex/skills/      # Codex
-cp -r grant-radar-public/skills/grant-radar ~/.claude/skills/     # Claude Code
+npx degit sergiobuilds/grant-radar-public/skills/grant-radar ~/.codex/skills/grant-radar    # Codex
+npx degit sergiobuilds/grant-radar-public/skills/grant-radar ~/.claude/skills/grant-radar   # Claude Code
 ```
 
 그 다음 에이전트에게 "서울 예비창업자인데 AI 관련 지원사업 찾아줘"처럼 요청하면 됩니다. 스크립트만 쓰려면 `python3 skills/grant-radar/scripts/search.py --help`를 보십시오.
